@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Inter, Lexend } from 'next/font/google'
 import Script from 'next/script'
 import { notFound } from 'next/navigation'
+import { Analytics } from '@vercel/analytics/next'
 import { LanguageProvider } from '@/lib/LanguageContext'
 import { locales, getHreflangUrls, hreflangOf, isLocale, languageOf, type SiteLocale } from '@/lib/i18n'
 
@@ -110,6 +111,7 @@ gtag('config', 'G-21LLYMZSE2');`}
           Skip to main content
         </a>
         <LanguageProvider locale={locale}>{children}</LanguageProvider>
+        <Analytics />
       </body>
     </html>
   )
