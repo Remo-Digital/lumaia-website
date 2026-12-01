@@ -4,9 +4,10 @@ import { detectLocale, locales, reverseTranslatePath, translatePath, type SiteLo
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl
 
-  // Skip static files, Next.js internals, and API routes
+  // Skip static files, Next.js and Vercel internals, and API routes
   if (
     pathname.startsWith('/_next') ||
+    pathname.startsWith('/_vercel') ||
     pathname.startsWith('/api') ||
     pathname.includes('.') // files with extensions (favicon.ico, images, etc.)
   ) {
@@ -53,5 +54,5 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/((?!_next|api).*)'],
+  matcher: ['/((?!_next|_vercel|api).*)'],
 }
