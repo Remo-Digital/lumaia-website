@@ -18,12 +18,14 @@ export type RatedShop = {
   im: number
   /** Kind of agent interface, e.g. 'MCP' or 'UCP' */
   api_k: string
+  /** Note in German; English notes are in i18n.ts */
   note: string
 } & Record<CriterionKey, number>
 
 export type UnratedShop = { d: string; n: string; cr: number; rev: number; s: null; note: string }
 
-export type Criterion = { k: CriterionKey; n: string; w: number; color: string; d: string }
+/** Scoring criterion: key, weight (max points) and chart color. Names and descriptions are in i18n.ts */
+export type Criterion = { k: CriterionKey; w: number; color: string }
 
 export const ratedShops: RatedShop[] = [
   { d: "galaxus.ch", n: "Galaxus", cr: 1, rev: 2300, s: 95, access: 20, ssr: 15, schema: 20, img: 10, home: 10, llms: 10, sitemap: 5, api: 5, im: 4, api_k: "MCP", note: "" },
@@ -82,14 +84,14 @@ export const unratedShops: UnratedShop[] = [
 ]
 
 export const criteria: Criterion[] = [
-  { k: 'access', n: 'KI-Agenten-Zugang', w: 20, color: '#7BE89F', d: 'robots.txt erlaubt Such- und Nutzer-Agenten (OAI-SearchBot, ChatGPT-User, Claude-SearchBot, PerplexityBot je 4 Punkte) und Trainings-Crawler (GPTBot, ClaudeBot, Google-Extended, zusammen 4).' },
-  { k: 'ssr', n: 'Lesbar ohne JavaScript', w: 15, color: '#4FD3A6', d: 'Die Produktseite liefert im rohen HTML mindestens 2000 Zeichen Text (15 Punkte) oder 500 bis 2000 (8). Challenge, Login-Wall oder leeres HTML zählen als 0.' },
-  { k: 'schema', n: 'Produktdaten', w: 20, color: '#2BB7A9', d: 'Product (8), Offer mit Preis und Währung (5), Verfügbarkeit (4), GTIN oder MPN (3) als Schema.org-Daten. Nur nach JavaScript sichtbar: halbe Punkte.' },
-  { k: 'img', n: 'Produktbilder', w: 15, color: '#F5C76B', d: 'Bilder im Product-Schema: 6 und mehr (Hero plus 5 weitere, wie Google empfiehlt) 15 Punkte, 4 bis 5 ergeben 10, 2 bis 3 ergeben 5, ein Bild 2.' },
-  { k: 'home', n: 'Shop-Identität', w: 10, color: '#0E9CB0', d: 'Startseite mit Organization- oder OnlineStore-Schema (5) und WebSite- oder SearchAction-Schema (5).' },
-  { k: 'llms', n: 'llms.txt', w: 10, color: '#3F7FD0', d: 'Eine Textdatei unter /llms.txt, die Agenten Sortiment, Bedingungen und Struktur des Shops erklärt.' },
-  { k: 'sitemap', n: 'Sitemap', w: 5, color: '#6D6AE0', d: 'Sitemap in der robots.txt angegeben oder unter /sitemap.xml erreichbar.' },
-  { k: 'api', n: 'Agenten-Schnittstelle', w: 5, color: '#A78BFA', d: 'Öffentliche Schnittstelle für Agenten: MCP-Server oder UCP-Manifest unter /.well-known/ucp.' },
+  { k: 'access', w: 20, color: '#7BE89F' },
+  { k: 'ssr', w: 15, color: '#4FD3A6' },
+  { k: 'schema', w: 20, color: '#2BB7A9' },
+  { k: 'img', w: 15, color: '#F5C76B' },
+  { k: 'home', w: 10, color: '#0E9CB0' },
+  { k: 'llms', w: 10, color: '#3F7FD0' },
+  { k: 'sitemap', w: 5, color: '#6D6AE0' },
+  { k: 'api', w: 5, color: '#A78BFA' },
 ]
 
 /** Score from which a shop counts as ready for shopping agents */

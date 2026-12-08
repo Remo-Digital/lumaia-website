@@ -1,0 +1,103 @@
+---
+title: "Agentic Commerce Readiness Index | LumAIa"
+description: "Only 13 of 44 measurable top online shops in Switzerland are ready for AI agents. We checked access, product data, images, llms.txt and agent interfaces."
+slug: "agentic-commerce-readiness-index-switzerland"
+alternateSlug: "agentic-commerce-readiness-index-schweiz"
+date: "2026-12-08"
+updated: "2026-12-08"
+author:
+  name: "Dominik Stibal"
+  role: "Co-Founder LumAIa"
+  sameAs: ["https://www.linkedin.com/in/dominik-stibal-6103a654/"]
+  image: "/images/team/Dominik-Stibal-portrait.webp"
+category: "Agentic Commerce"
+tags: ["Agentic Commerce Readiness Index", "Agentic Commerce", "AI agents", "Swiss e-commerce", "llms.txt", "Product images", "Schema.org"]
+readingTime: 9
+image: "/images/blog/agentic-commerce-index-schweiz-hero-en.webp"
+imageAlt: "Key figures of the index: 13 of 44 top Swiss online shops are ready for AI agents, 26 show at most one product image, 10 have an llms.txt, 3 an agent interface"
+toc: true
+---
+
+import { Criteria, ImageDistribution, ImageTypes, KeyFigures, ReadinessRanking, UnratedShops } from '@/components/blog/agentic-commerce-readiness'
+
+# Agentic Commerce Readiness Index Switzerland
+
+**A shop counts as ready from 80 of 100 points.** We tested the 50 Swiss B2C online shops with the highest revenue the way an AI agent reads them: Are agents allowed in, can they see products, prices and availability without JavaScript, and how many product images do they find in the data?
+
+No shop locks out AI search agents. But at 26 shops, agents see at most one product image, and only three shops already offer an interface for agents.
+
+<KeyFigures lang="en" />
+
+Measured on 7 December 2026 in a real browser. Basis: [Carpathia Top 50 B2C 2026](https://insights.carpathia.ch/). Six shops could not be measured.
+
+## Ranking of the 50 largest Swiss online shops
+
+Click a shop to expand it. "Carpathia" shows the revenue rank and estimated online revenue for 2025 in millions of Swiss francs from the Carpathia ranking 2026.
+
+<ReadinessRanking lang="en" />
+
+<UnratedShops lang="en" />
+
+## Product images: at 26 of 44 shops, agents see at most one image
+
+AI agents compare products through the images in the structured data. In Merchant Center, Google recommends a clear hero image plus at least five more images with details, alternative angles and at least one lifestyle shot ([Google, Image best practices](https://support.google.com/merchants/answer/18353357)). These images also appear in Google's AI experiences. We counted the images in the "image" field of the Product schema on the measured product page.
+
+<ImageDistribution lang="en" />
+
+Only nine shops meet Google's recommendation of a hero image plus five more: Pfister, Brack, La Redoute, MediaMarkt, Interdiscount, About You, ideoon, Zalando and IKEA. A complete image catalog has four image types:
+
+<ImageTypes lang="en" />
+
+## Method: eight criteria, 100 points
+
+Each shop was opened in a real browser. From there, we requested robots.txt, llms.txt, the sitemap and known agent endpoints, loaded the homepage and one product page as raw HTML and analyzed the structured data. What counts is what an agent gets without JavaScript. Data that only appears after JavaScript earns half points.
+
+<Criteria lang="en" />
+
+### What this measurement cannot do
+
+- For each shop, we checked the homepage and one product page. It is a snapshot from 7 December 2026; other products may be marked up differently.
+- For images, the count in the Product schema is what matters. Whether an image is a hero shot, close-up, lifestyle shot or rotation was not detected automatically. Galleries that only appear on the page do not count.
+- robots.txt shows intent. Whether a firewall still blocks agents only became visible when the measurement browser itself was stopped (Ricardo, Coop, Nettoshop, Jumbo).
+- Galaxus receives the point for the agent interface because of its publicly announced MCP interface ([Netzwoche, 11 November 2026](https://www.netzwoche.ch/news/2026-11-11/galaxus-erleichtert-ki-agenten-die-produktsuche)). IKEA and Hornbach provide a UCP manifest at /.well-known/ucp.
+- Payment methods, checkout capability for agents and return policies are not part of the score.
+- The values reflect the technical state at the time of measurement and say nothing about range or service.
+
+## Findings: the door is open, but the shop window is often empty
+
+### 44 of 44: nobody locks out AI search agents
+
+All measurable shops allow the search and user agents of OpenAI, Anthropic and Perplexity. Globus and AliExpress block only the training crawlers (GPTBot, ClaudeBot, Google-Extended) and still let shopping agents in.
+
+### 26 of 44: one image is not enough
+
+22 shops show agents exactly one product image, four show none at all. This leaves agents unable to compare details, size and use. Pfister (17), Brack (12) and MediaMarkt (9) show how it is done.
+
+### 5 of 44: without JavaScript, the shop stays empty
+
+Migros, Temu and Nettoshop deliver hardly any text in the HTML, Ricardo shows a Cloudflare challenge, and BestSecret is open to members only. At Nettoshop, Jumbo and Coop, a bot check also stopped the very first request of the real browser.
+
+### 10 of 44: llms.txt is a Swiss head start
+
+Galaxus, Digitec, Brack, MediaMarkt, Ex Libris, ifolor, QoQa, Apfelkiste, Douglas and Shein explain their shop in an llms.txt. We found none at Zalando, Amazon or Temu.
+
+### 3 of 44: the first shops become addressable
+
+Galaxus opens its catalog through MCP. IKEA and Hornbach publish a UCP manifest that agents can use to query the catalog. This is the next step from a readable shop to one agents can act with.
+
+### 16 of 44: returns and shipping in machine-readable form
+
+Brack, IKEA, MediaMarkt, About You, Pfister, Conrad and others describe return policies or shipping costs as structured data. These are exactly the terms agents compare before a purchase.
+
+## Recommendations: how to become agent-ready, in this order
+
+1. **Put product data into the delivered HTML.** Deliver Product, Offer with a price in CHF, availability and GTIN as JSON-LD from the server, not only through JavaScript. This is the biggest lever for Migros, Nespresso, AliExpress and Temu. *Up to 35 points, medium effort.*
+2. **Complete the image catalog: hero, close-up, lifestyle, micro-rotation.** For each product, a hero shot on a neutral background and at least five more images: details, alternative angles in small rotation steps and one lifestyle shot. All images belong in the "image" field of the Product schema and in the product feed (additional_image_link, lifestyle_image_link). According to Google, AI-generated images need IPTC metadata. *Up to 15 points, affects 35 of 44 shops, effort depends on the catalog.*
+3. **Let verified agents through the bot protection.** Cloudflare, Akamai and others offer allowlists for signed agents. Scrapers stay out, customer agents get in. Crucial for Ricardo, Coop, Nettoshop, Jumbo and Temu. *Low effort.*
+4. **Write an llms.txt.** One page of plain text: range, delivery terms, payment methods such as TWINT, returns and contact. 34 of the 44 shops do not have one yet. *10 points, one day of effort.*
+5. **Make shop identity and policies machine-readable.** Organization and WebSite schema on the homepage, plus MerchantReturnPolicy and shipping costs. Nine shops have no shop identity marked up on their homepage at all. *10 points plus trust, low effort.*
+6. **Move from a readable to an addressable shop.** Open the catalog through MCP or publish a UCP manifest, and prepare checkout for the protocols of OpenAI (ACP) and Google (UCP), as Galaxus, IKEA and Hornbach have started to do. *5 points, competitive advantage in 2027, high effort.*
+
+## Where does your shop stand in the index?
+
+LumAIa measures your shop with the same method and closes the gaps: the [Product Asset Studio](/en-ch/platform/product-asset-studio) turns one product photo into hero, close-up, lifestyle and micro-rotation images, on brand and with proof of origin. Add product feeds and data that AI agents can read. [Request a readiness check](/en-ch/contact).
