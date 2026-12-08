@@ -1,0 +1,100 @@
+---
+title: "Agentic Commerce Readiness Index Schweiz: Nur 13 von 44 Top-Onlineshops sind bereit für KI-Agenten | LumAIa"
+description: "Wir haben die 50 umsatzstärksten Schweizer Onlineshops so geprüft, wie ein KI-Agent sie liest: Zugang, Produktdaten, Bilder, llms.txt und Agenten-Schnittstellen."
+slug: "agentic-commerce-readiness-index-schweiz"
+date: "2026-12-08"
+updated: "2026-12-08"
+author:
+  name: "Dominik Stibal"
+  role: "Co-Founder LumAIa"
+  sameAs: ["https://www.linkedin.com/in/dominik-stibal-6103a654/"]
+  image: "/images/team/Dominik-Stibal-portrait.webp"
+category: "Agentic Commerce"
+tags: ["Agentic Commerce Readiness Index", "Agentic Commerce", "KI-Agenten", "E-Commerce Schweiz", "llms.txt", "Produktbilder", "Schema.org"]
+readingTime: 9
+toc: true
+---
+
+import { Criteria, ImageDistribution, ImageTypes, KeyFigures, ReadinessRanking, UnratedShops } from '@/components/blog/agentic-commerce-readiness'
+
+# Agentic Commerce Readiness Index Schweiz
+
+**Nur 13 der 44 messbaren Top-Onlineshops der Schweiz erreichen 80 oder mehr von 100 Punkten und sind damit bereit für KI-Shopping-Agenten.** Wir haben die 50 umsatzstärksten B2C-Onlineshops der Schweiz so geprüft, wie ein KI-Agent sie liest: Dürfen Agenten rein, sehen sie Produkte, Preise und Verfügbarkeit ohne JavaScript, und wie viele Produktbilder finden sie in den Daten?
+
+Kein Shop sperrt KI-Such-Agenten aus. Bei 26 Shops sehen Agenten aber höchstens ein Produktbild, und nur drei Shops bieten bereits eine Schnittstelle für Agenten.
+
+<KeyFigures />
+
+Messung am 7. Dezember 2026 in einem echten Browser. Basis: [Carpathia Top 50 B2C 2026](https://insights.carpathia.ch/). Sechs Shops waren nicht messbar.
+
+## Ranking der 50 grössten Schweizer Onlineshops
+
+Zum Aufklappen auf einen Shop klicken. «Carpathia» nennt Umsatzrang und geschätzten Onlineumsatz 2025 in Millionen Franken aus dem Carpathia-Ranking 2026.
+
+<ReadinessRanking />
+
+<UnratedShops />
+
+## Produktbilder: Bei 26 von 44 Shops sehen Agenten höchstens ein Bild
+
+KI-Agenten vergleichen Produkte über die Bilder in den strukturierten Daten. Google empfiehlt im Merchant Center ein klares Hero-Bild und dazu mindestens fünf weitere Bilder mit Details, alternativen Blickwinkeln und mindestens einer Lifestyle-Aufnahme ([Google, Image best practices](https://support.google.com/merchants/answer/18353357)). Diese Bilder erscheinen auch in Googles KI-Erlebnissen. Gezählt haben wir die Bilder im Feld «image» des Product-Schemas auf der gemessenen Produktseite.
+
+<ImageDistribution />
+
+Nur neun Shops erreichen die Google-Empfehlung von Hero plus fünf weiteren Bildern: Pfister, Brack, La Redoute, MediaMarkt, Interdiscount, About You, ideoon, Zalando und IKEA. Ein vollständiger Bildkatalog besteht aus vier Bildtypen:
+
+<ImageTypes />
+
+## Methode: acht Prüfpunkte, 100 Punkte
+
+Jeder Shop wurde in einem echten Browser geöffnet. Von dort aus haben wir robots.txt, llms.txt, Sitemap und bekannte Agenten-Endpunkte abgerufen, die Startseite und eine Produktseite als rohes HTML geladen und die strukturierten Daten ausgewertet. Es zählt, was ein Agent ohne JavaScript bekommt. Daten, die erst nach JavaScript erscheinen, geben halbe Punkte.
+
+<Criteria />
+
+### Was diese Messung nicht kann
+
+- Pro Shop wurden die Startseite und eine Produktseite geprüft. Es ist eine Momentaufnahme vom 7. Dezember 2026, andere Produkte können anders ausgezeichnet sein.
+- Bei den Bildern zählt die Anzahl im Product-Schema. Ob es Hero, Close-Up, Lifestyle oder Rotation ist, wurde nicht automatisch erkannt. Galerien, die nur auf der Seite stehen, zählen nicht.
+- robots.txt zeigt die Absicht. Ob eine Firewall Agenten trotzdem blockiert, wurde nur sichtbar, wenn der Mess-Browser selbst gestoppt wurde (Ricardo, Coop, Nettoshop, Jumbo).
+- Galaxus erhält den Punkt für die Agenten-Schnittstelle wegen seiner öffentlich angekündigten MCP-Schnittstelle ([Netzwoche, 11.11.2026](https://www.netzwoche.ch/news/2026-11-11/galaxus-erleichtert-ki-agenten-die-produktsuche)). IKEA und Hornbach stellen ein UCP-Manifest unter /.well-known/ucp bereit.
+- Zahlungsarten, Checkout-Fähigkeit für Agenten und Rückgabe-Regeln fliessen nicht in die Punktzahl ein.
+- Die Werte geben den technischen Stand zum Messzeitpunkt wieder und sind keine Aussage über Sortiment oder Service.
+
+## Befunde: Die Tür ist offen, das Schaufenster oft leer
+
+### 44 von 44: Niemand sperrt KI-Such-Agenten aus
+
+Alle messbaren Shops lassen die Such- und Nutzer-Agenten von OpenAI, Anthropic und Perplexity zu. Globus und AliExpress sperren gezielt nur die Trainings-Crawler (GPTBot, ClaudeBot, Google-Extended) und lassen die Shopping-Agenten trotzdem rein.
+
+### 26 von 44: Ein Bild ist zu wenig
+
+22 Shops zeigen Agenten genau ein Produktbild, vier gar keins. Damit können Agenten Details, Grösse und Einsatz nicht vergleichen. Pfister (17), Brack (12) und MediaMarkt (9) zeigen, wie es geht.
+
+### 5 von 44: Ohne JavaScript bleibt der Laden leer
+
+Migros, Temu und Nettoshop liefern kaum Text im HTML, Ricardo zeigt eine Cloudflare-Challenge, BestSecret ist nur für Mitglieder offen. Bei Nettoshop, Jumbo und Coop stoppte zudem eine Bot-Prüfung schon den ersten Aufruf des echten Browsers.
+
+### 10 von 44: llms.txt ist ein Schweizer Vorsprung
+
+Galaxus, Digitec, Brack, MediaMarkt, Ex Libris, ifolor, QoQa, Apfelkiste, Douglas und Shein erklären ihren Shop in einer llms.txt. Bei Zalando, Amazon und Temu fanden wir keine.
+
+### 3 von 44: Erste Shops werden ansprechbar
+
+Galaxus öffnet seinen Katalog über MCP. IKEA und Hornbach publizieren ein UCP-Manifest, über das Agenten den Katalog abfragen können. Das ist der nächste Schritt vom lesbaren zum handelnden Shop.
+
+### 16 von 44: Rückgabe und Versand maschinenlesbar
+
+Brack, IKEA, MediaMarkt, About You, Pfister, Conrad und weitere beschreiben Rückgabe-Regeln oder Versandkosten als strukturierte Daten. Genau diese Bedingungen vergleichen Agenten vor dem Kauf.
+
+## Empfehlungen: in dieser Reihenfolge agent-ready werden
+
+1. **Produktdaten ins ausgelieferte HTML.** Product, Offer mit Preis in CHF, Verfügbarkeit und GTIN als JSON-LD serverseitig ausliefern, nicht erst per JavaScript. Das ist der grösste Hebel für Migros, Nespresso, AliExpress und Temu. *Bis 35 Punkte, Aufwand mittel.*
+2. **Bildkatalog ergänzen: Hero, Close-Up, Lifestyle, Micro-Rotation.** Pro Produkt ein Hero-Shot auf neutralem Grund und mindestens fünf weitere Bilder: Details, alternative Blickwinkel in kleinen Rotationsschritten und eine Lifestyle-Aufnahme. Alle Bilder gehören ins Feld «image» des Product-Schemas und in den Produktfeed (additional_image_link, lifestyle_image_link). KI-generierte Bilder brauchen laut Google IPTC-Metadaten. *Bis 15 Punkte, betrifft 35 von 44 Shops, Aufwand je nach Katalog.*
+3. **Verifizierte Agenten durch den Bot-Schutz lassen.** Cloudflare, Akamai und Co. bieten Allowlists für signierte Agenten. Scraper bleiben draussen, Kunden-Agenten kommen rein. Entscheidend für Ricardo, Coop, Nettoshop, Jumbo und Temu. *Aufwand klein.*
+4. **Eine llms.txt schreiben.** Eine Seite in einfachem Text: Sortiment, Lieferbedingungen, Zahlungsarten wie TWINT, Rückgabe und Kontakt. 34 der 44 Shops haben noch keine. *10 Punkte, Aufwand ein Tag.*
+5. **Shop-Identität und Regeln maschinenlesbar machen.** Organization- und WebSite-Schema auf der Startseite, dazu MerchantReturnPolicy und Versandkosten. Neun Shops haben auf der Startseite gar keine Shop-Identität ausgezeichnet. *10 Punkte plus Vertrauen, Aufwand klein.*
+6. **Vom lesbaren zum ansprechbaren Shop.** Katalog über MCP öffnen oder ein UCP-Manifest publizieren und den Checkout auf die Protokolle von OpenAI (ACP) und Google (UCP) vorbereiten, wie es Galaxus, IKEA und Hornbach begonnen haben. *5 Punkte, Wettbewerbsvorteil 2027, Aufwand gross.*
+
+## Wo steht Ihr Shop im Index?
+
+LumAIa misst Ihren Shop nach derselben Methode und schliesst die Lücken: Das [Product Asset Studio](/de-ch/plattform/product-asset-studio) macht aus einem Produktfoto Hero-, Close-Up-, Lifestyle- und Micro-Rotation-Bilder, brand-konform und mit Herkunftsnachweis. Dazu kommen Produktfeeds und Daten, die KI-Agenten lesen können. [Readiness-Check anfragen](/de-ch/kontakt).
