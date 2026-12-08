@@ -82,7 +82,12 @@ const inlineText = (markdown: string) =>
 
 /** Headings, word count and outbound sources, read from the raw MDX source */
 function analyzeSource(source: string): Pick<LoadedPost, 'headings' | 'wordCount' | 'citations'> {
-  const body = source.replace(/^---\n[\s\S]*?\n---\n/, '').replace(/```[\s\S]*?```/g, '')
+  const body = source
+    .replace(/^---\n[\s\S]*?\n---\n/, '')
+    .replace(/```[\s\S]*?```/g, '')
+    // MDX imports/exports and self-closing components on their own line (e.g. `<Chart />`) are not text
+    .replace(/^(import|export)\s.*$/gm, '')
+    .replace(/^\s*<[A-Z][^>]*\/>\s*$/gm, '')
 
   const headingTexts = [...body.matchAll(/^##\s+(.+?)\s*#*\s*$/gm)].map((m) => inlineText(m[1]))
   const ids = headingIds(headingTexts)
